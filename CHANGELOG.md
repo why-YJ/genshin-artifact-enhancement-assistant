@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file.
 
+## 1.0.1
+
+- Added prominent documentation and generated-report warnings that support/utility roles may be optimized against the wrong damage-oriented objective.
+- Documented known limitations for shields, healers, batteries, functional sets, and manual review requirements.
+
 ## 1.0.0
 
 - Initial public release of the GOOD v3 → Mona optimization → loadout pipeline.

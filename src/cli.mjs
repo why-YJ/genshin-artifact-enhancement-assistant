@@ -314,6 +314,7 @@ async function commandOptimize(options) {
   for (const warning of jobSelection.warnings) console.warn(`警告: ${warning}`);
 
   console.log(`扫描数据：角色 ${summary.characters}，武器 ${summary.weapons}，圣遗物 ${summary.artifacts}（+${minLevel} 以上 ${conversion.eligibleCount} 件）`);
+  console.log('重要限制：当前优化器适合主 C / 输出向角色；盾辅、奶妈、充能/精通辅助等功能位结果可能不准确，必须人工复核。');
   console.log(`开始优化 ${jobSelection.jobs.length} 名角色（莫娜算法 ${options.algorithm || 'AStarV2'}）...`);
 
   const session = await openMonaSession({

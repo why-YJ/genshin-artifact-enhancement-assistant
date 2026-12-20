@@ -1,6 +1,6 @@
 {
   "name": "genshin-artifact-loadout-optimizer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Local-first Genshin Impact artifact optimizer: GOOD v3 to Mona optimization, disjoint loadouts, and GGScanner equip requests.",

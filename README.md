@@ -6,6 +6,8 @@
 
 本项目和 HoYoverse / miHoYo 无关联，也未获得其认可。
 
+> **重要限制：辅助角色结果可能不准确。** 当前优化器使用莫娜默认输出目标函数，适合主 C / 输出向角色；盾辅、奶妈、充能辅助、精通辅助以及千岩/宗室/风套等功能位可能被错误按输出配置（例如盾辅钟离出现攻击头而非生命头）。使用前必须人工按角色定位复核，详见 [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md)。
+
 ## 中文说明
 
 ### 功能
@@ -209,6 +211,7 @@ node --test tests/*.test.mjs
 **Genshin Artifact Loadout Optimizer** is a local-first pipeline that validates GOOD v3 data, converts artifacts for the external Mona optimizer, computes per-character candidates and disjoint loadouts, and exports exact loadout files plus optional GGScanner equip requests.
 
 - No third-party binaries or full source trees are bundled.
+- DPS/output-oriented builds are the intended use case. Shield, healer, battery, and other utility supports can be optimized against the wrong objective and require manual review; see [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md).
 - Project code is MIT licensed.
 - Mona / `genshin_artifact` and `mona-web` are MIT licensed external dependencies; required notices are included under `third_party/licenses/`.
 - GGScanner is an optional external tool with no declared upstream license and is not redistributed here.

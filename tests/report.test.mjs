@@ -96,10 +96,12 @@ test('report renders sanitized Markdown and JSON with allocation details', () =>
 
   assert.match(markdown, /队伍一/);
   assert.match(markdown, /安柏/);
+  assert.match(markdown, /辅助角色结果可能不准确/);
   assert.match(markdown, /重复数为 0/);
   assert.match(markdown, /12,345\.67/);
   assert.match(markdown, /强制套装：昔日宗室之仪 4 件/);
   assert.equal(reportData.disjointAllocation.ok, true);
   assert.equal(reportData.disjointAllocation.uniqueArtifacts, 5);
+  assert.match(reportData.meta.disclaimer, /辅助/);
   assert.equal(JSON.stringify(reportData).toLowerCase().includes('"uid"'), false);
 });

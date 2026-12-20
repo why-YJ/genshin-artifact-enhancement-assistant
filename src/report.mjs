@@ -11,6 +11,8 @@ const PLAN_SLOTS = [
   ['head', 'head'],
 ];
 
+export const KNOWN_LIMITATION = '当前优化器使用莫娜默认输出目标函数，适合主 C / 输出向角色；盾辅、奶妈、充能/精通辅助等功能位可能被错误按输出配置（例如盾辅钟离可能被分配到攻击主词条），必须人工按角色定位复核。';
+
 function formatNumber(value, digits = 2) {
   const number = Number(value);
   if (!Number.isFinite(number)) return '0';
@@ -318,6 +320,7 @@ export function buildReport(params) {
       minArtifactLevel: options.minLevel ?? 16,
       minArtifactRarity: options.minRarity ?? 1,
       supplementNotes: Array.isArray(supplementNotes) ? supplementNotes : [],
+      disclaimer: KNOWN_LIMITATION,
     },
     summary: {
       ...summary,
@@ -369,6 +372,8 @@ function renderMarkdown(reportData) {
   const lines = [];
   const { meta, summary, teams, additionalCharacters, disjointAllocation, warnings } = reportData;
   lines.push('# 原神圣遗物最优配装报告');
+  lines.push('');
+  lines.push(`> **重要限制：辅助角色结果可能不准确。** ${KNOWN_LIMITATION}`);
   lines.push('');
   lines.push(`- 生成时间：${meta.generatedAt}`);
   lines.push(`- 扫描数据：\`${meta.scanFile}\`（GOOD v${meta.goodVersion} · ${meta.goodSource}）`);
@@ -507,16 +512,21 @@ function renderMarkdown(reportData) {
     }
   }
 
+  const disjointCharacterCount = teams
+    .flatMap((team) => team.characters || [])
+    .filter((character) => Boolean(character.allocated)).length;
+  const independentCharacterCount = additionalCharacters.length;
   lines.push('## 方案保存与自动装备');
   lines.push('');
-  lines.push('- 精确配装已保存为同目录 `loadouts.json`，包含 15 名无冲突角色与 5 名额外独立角色的五件套清单。');
-  lines.push('- 针对 15 名无冲突角色已生成 `ggscanner-equip-request.json`，共 75 条精确装备指令。');
+  lines.push(`- 精确配装已保存为同目录 \`loadouts.json\`，包含 ${disjointCharacterCount} 名无冲突角色与 ${independentCharacterCount} 名额外独立角色的五件套清单。`);
+  lines.push(`- 针对 ${disjointCharacterCount} 名无冲突角色已生成 \`ggscanner-equip-request.json\`，共 ${disjointCharacterCount * 5} 条精确装备指令。`);
   lines.push('- 本流程默认不修改游戏内装备；如需让 GGScanner 自动逐件替换，启动其 Manager/管理页本地服务后执行 `node src/cli.mjs equip --apply`。');
   lines.push('- 原神 5.7+ 的“快速装备 → 自定义方案”每名角色可保存两套，但保存的是套装/主属性等筛选条件，不能由外部接口直接写入精确五件圣遗物；精确方案以本项目的 `loadouts.json` 为准。');
   lines.push('');
 
   lines.push('## 说明与限制');
   lines.push('');
+  lines.push(`- **辅助角色结果可能不准确**：${KNOWN_LIMITATION}`);
   lines.push('- 只使用等级 ≥ +16 的圣遗物，与莫娜占卜铺“计算”页面的默认候选范围一致。');
   lines.push('- 评分来自每名角色在莫娜占卜铺中的默认目标函数与自动圣遗物效果配置；这是同一角色方案间的排序指标，不同角色之间的原始分值不可直接比较。');
   lines.push('- 带有强制套装约束的角色，其“个人最优”也是在相同强制套装条件下计算出的最高分，因此效率仍按同一约束比较。');
