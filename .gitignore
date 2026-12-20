@@ -1,0 +1,25 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+
+# Account exports, optimizer runtime data, browser profiles and generated reports
+data/
+outputs/
+runtime/
+.cache/
+*.good.json
+good_export_*.json
+genshin_export_*.json
+genshin_scanner_data.json
+
+# User-specific local configuration and tool locations
+/config/teams.json
+/config/scan-supplements.json
+/config/local-paths.json
+
+# Locally installed third-party tools
+/vendor/
+/third_party/mona-web/
+/third_party/GGScanner/

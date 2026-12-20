@@ -1,0 +1,6 @@
+{
+  "ggOutputDir": "./data/ggscanner-output",
+  "ggData": "./data/genshin_scanner_data.json",
+  "monaWebDir": "./vendor/mona-web",
+  "edgePath": ""
+}

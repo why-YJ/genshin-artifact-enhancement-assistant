@@ -1,0 +1,25 @@
+name: Bug report
+description: 报告 GOOD 转换、莫娜调用、分配或报告生成问题
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "请勿上传 UID、登录凭据、Cookie、完整账号导出或未清理的运行产物。"
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 说明命令、预期结果和实际结果。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志
+      description: 只保留命令输出和报错，不要附带原始扫描 JSON。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: project / Node / Mona / GGScanner

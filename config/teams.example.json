@@ -1,0 +1,13 @@
+{
+  "teams": [
+    {
+      "id": "team-1",
+      "name": "Team 1",
+      "characters": ["CharacterA", "CharacterB", "CharacterC", "CharacterD"]
+    }
+  ],
+  "additionalCharacters": ["CharacterE"],
+  "characterConstraints": {
+    "CharacterA": { "set4": "EmblemOfSeveredFate" }
+  }
+}

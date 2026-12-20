@@ -1,0 +1,24 @@
+name: Feature request
+description: 提出转换兼容、配装策略或报告改进
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 说明角色、套装、武器或工作流场景。
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现方式
+      description: 提供脱敏后的最小示例、命令或测试思路。
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: 数据与隐私
+      description: 说明功能是否会读取或输出账号数据，以及如何保持本地和脱敏。
